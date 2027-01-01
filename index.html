@@ -23,7 +23,8 @@ h2{color:var(--green);font-size:20px;margin:0 0 5px}.hint{font-size:13px;color:v
 .dayactions{display:flex;justify-content:flex-end;margin-top:11px}button{background:var(--green);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:13px}button:disabled{opacity:.4;cursor:not-allowed}
 .metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:#f6f8f5;border:1px solid var(--line);border-radius:13px;padding:13px}.metric b{display:block;font-size:25px;color:var(--green)}.metric span{font-size:12px;color:var(--muted)}
 .barrow{display:grid;grid-template-columns:90px 1fr 70px;align-items:center;gap:8px;margin:13px 0;font-size:13px}.barrow span{text-align:right}.track{height:11px;background:#edf0ec;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px}
-.rec{background:#246b52}.trn{background:#c9a45c}.taf{background:#3b7ea1}
+.rec{background:#246b52}.trn{background:#c9a45c}.taf{background:#3b7ea1}.hif{background:#8b5e83}
+.metric.wide{grid-column:1/-1}
 table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}td,th{padding:9px 7px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}th{color:var(--muted)}.scroll{overflow-x:auto}.note{font-size:12px;color:var(--muted);line-height:1.6}#saveStatus{padding:10px 12px;border-radius:10px;background:#edf5ef;color:#185b3f;margin:0 0 12px;font-size:13px;font-weight:650;min-height:40px}
 footer{text-align:center;color:var(--muted);font-size:12.5px;padding:18px;line-height:1.7}footer .tag{display:block;color:var(--green);font-weight:700;margin-top:12px}
 @media(min-width:650px){.metrics{grid-template-columns:repeat(4,1fr)}.daycard{padding:17px}}@media(max-width:420px){.daycard{padding:12px}.act{padding:10px 9px;gap:9px}.act:has(input:checked){padding:9px 8px}.barrow{grid-template-columns:78px 1fr 62px}}
@@ -35,7 +36,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:18px;line-h
 .cell .dn{display:block;font-size:12px;font-weight:700;color:var(--green);margin-bottom:6px}
 .cell.future .dn{color:var(--muted);opacity:.6}
 .tri{display:flex;gap:3px;justify-content:center}.tri i{display:block;flex:1;max-width:14px;height:8px;border-radius:3px;background:#dfe5de}
-.tri i.on.rec{background:#246b52}.tri i.on.trn{background:#c9a45c}.tri i.on.taf{background:#3b7ea1}
+.tri i.on.rec{background:#246b52}.tri i.on.trn{background:#c9a45c}.tri i.on.taf{background:#3b7ea1}.tri i.on.hif{background:#8b5e83}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin:12px 0 0}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .sub{font-size:13px;font-weight:650;color:var(--green);margin:20px 0 4px}
 </style>
@@ -62,17 +63,18 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:18px;line-h
 <h2>Overall Quran Engagement Statistics</h2><p class="hint">Combined activity completion statistics from all participants using this tracker.</p>
 <div class="sync" id="syncInfo"></div>
 <div class="metrics">
-<div class="metric"><b id="total">0</b><span>Total Activities Completed</span></div>
+<div class="metric wide"><b id="total">0</b><span>Total Activities Completed</span></div>
 <div class="metric"><b id="cRec">0</b><span>Quran Recitation</span></div>
 <div class="metric"><b id="cTrn">0</b><span>Quran Translation</span></div>
 <div class="metric"><b id="cTaf">0</b><span>Quran Tafsir</span></div>
+<div class="metric"><b id="cHif">0</b><span>Hifz of Amma Para</span></div>
 </div>
 <div id="bars" style="margin-top:18px"></div>
 <p class="note" id="barNote"></p>
 </section>
 
 <section class="panel"><h2>Day-wise Quran Engagement</h2><p class="hint">See how many participants completed each Quran activity on each date. Total is the combined number of activity completions.</p>
-<div class="scroll"><table><thead><tr><th>Date</th><th>Recitation</th><th>Translation</th><th>Tafsir</th><th>Total</th></tr></thead><tbody id="stats"></tbody></table></div></section>
+<div class="scroll"><table><thead><tr><th>Date</th><th>Recitation</th><th>Translation</th><th>Tafsir</th><th>Hifz</th><th>Total</th></tr></thead><tbody id="stats"></tbody></table></div></section>
 
 <section class="panel" id="myStats">
 <h2>My Quran Engagement Dashboard</h2><p class="hint">Review your personal Quran engagement throughout these 31 days. Your individual progress is saved on your device.</p>
@@ -80,13 +82,14 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:18px;line-h
 <div class="metric"><b id="myR">0 / 31</b><span>Quran Recitation</span></div>
 <div class="metric"><b id="myT">0 / 31</b><span>Quran Translation</span></div>
 <div class="metric"><b id="myF">0 / 31</b><span>Quran Tafsir</span></div>
-<div class="metric"><b id="myAll">0 / 93</b><span>Total Activities</span></div>
+<div class="metric"><b id="myH">0 / 31</b><span>Hifz of Amma Para</span></div>
+<div class="metric wide"><b id="myAll">0 / 124</b><span>Total Activities</span></div>
 </div>
 <div id="myBars" style="margin-top:18px"></div>
 <div class="sub">Your 31 days</div>
 <div class="strip" id="myStrip"></div>
-<div class="legend"><span><i style="background:#246b52"></i>Recitation</span><span><i style="background:#c9a45c"></i>Translation</span><span><i style="background:#3b7ea1"></i>Tafsir</span><span><i style="background:#dfe5de"></i>Not completed</span></div>
-<p class="note">Each date shows three small bars, in the order Recitation, Translation, Tafsir. A coloured bar means that activity was completed.</p>
+<div class="legend"><span><i style="background:#246b52"></i>Recitation</span><span><i style="background:#c9a45c"></i>Translation</span><span><i style="background:#3b7ea1"></i>Tafsir</span><span><i style="background:#8b5e83"></i>Hifz</span><span><i style="background:#dfe5de"></i>Not completed</span></div>
+<p class="note">Each date shows four small bars, in the order Recitation, Translation, Tafsir, Hifz. A coloured bar means that activity was completed.</p>
 </section>
 
 <footer>
@@ -113,15 +116,16 @@ var POLL_MS=30000;
 var ACTS=[
   {k:"r", cls:"rec", short:"Recitation",  name:"Quran Recitation (Tilawat)",              q:"Did you recite the Quran today?"},
   {k:"tr",cls:"trn", short:"Translation", name:"Quran Translation (Tarjuma)",             q:"Did you read the translation of the Quran today?"},
-  {k:"tf",cls:"taf", short:"Tafsir",      name:"Quran Tafsir (Understanding & Reflection)",q:"Did you study Quran Tafsir and reflect on its meaning today?"}
+  {k:"tf",cls:"taf", short:"Tafsir",      name:"Quran Tafsir (Understanding & Reflection)",q:"Did you study Quran Tafsir and reflect on its meaning today?"},
+  {k:"h", cls:"hif", short:"Hifz",        name:"Qur'an Memorisation (Hifz of Amma Para)", q:"Did you memorise (hifz) any ayat of Amma Para?"}
 ];
 var dates=[];
 // every day from 1 January to 31 January 2027, both included
 for(var t=Date.UTC(2027,0,1);t<=Date.UTC(2027,0,31);t+=86400000){dates.push(new Date(t).toISOString().slice(0,10));}
 var DB=(DB_URL||"").replace(/\/+$/,"");
 var online=!!DB;
-var mine={};     // my progress on this device: {date:{r,tr,tf,t,s}}  s=true once synced
-var shared={};   // all participants from server: {date:{uid:{r,tr,tf,t}}}
+var mine={};     // my progress on this device: {date:{r,tr,tf,h,t,s}}  s=true once synced
+var shared={};   // all participants from server: {date:{uid:{r,tr,tf,h,t}}}
 var dirty={};    // dates whose checkboxes have unsaved changes
 var lastSync=null, syncFailed=false;
 
@@ -217,7 +221,7 @@ function renderCards(){
 
 /* ---------- my personal statistics (out of 31 days per activity, 93 in total) ---------- */
 function renderMine(){
-  var c={r:0,tr:0,tf:0},N=dates.length,today=indiaToday();
+  var c={r:0,tr:0,tf:0,h:0},N=dates.length,today=indiaToday();
   var strip="";
   dates.forEach(function(d){
     var m=isRec(mine[d])?mine[d]:{};
@@ -230,12 +234,13 @@ function renderMine(){
     var title=shortDate(d)+": "+(names.length?names.join(", "):"Nothing recorded");
     strip+='<div class="cell'+(d>today?" future":"")+'" title="'+title+'"><span class="dn">'+shortDate(d)+'</span><div class="tri">'+tri+'</div></div>';
   });
-  var all=c.r+c.tr+c.tf;
+  var all=c.r+c.tr+c.tf+c.h;
   function pc(n){return (100*n/N).toFixed(0)+"%";}
   document.getElementById("myR").textContent=c.r+" / "+N;
   document.getElementById("myT").textContent=c.tr+" / "+N;
   document.getElementById("myF").textContent=c.tf+" / "+N;
-  document.getElementById("myAll").textContent=all+" / "+(N*3);
+  document.getElementById("myH").textContent=c.h+" / "+N;
+  document.getElementById("myAll").textContent=all+" / "+(N*ACTS.length);
   document.getElementById("myBars").innerHTML=ACTS.map(function(a){
     return '<div class="barrow"><b>'+a.short+'</b><div class="track"><div class="fill '+a.cls+'" style="width:'+(c[a.k]/N*100)+'%"></div></div><span>'+c[a.k]+" · "+pc(c[a.k])+'</span></div>';
   }).join("");
@@ -244,14 +249,14 @@ function renderMine(){
 
 /* ---------- shared dashboard (safe to call on every poll) ---------- */
 function renderDash(){
-  var counts={r:0,tr:0,tf:0};
+  var counts={r:0,tr:0,tf:0,h:0};
   var tbody=document.getElementById("stats");
   tbody.innerHTML="";
   var people={};
   dates.forEach(function(d){
     var day=Object.assign({},shared[d]||{});
     if(isRec(mine[d])&&(!online||!mine[d].s))day[uid]=mine[d];   // show my own progress even if not synced yet
-    var c={r:0,tr:0,tf:0};
+    var c={r:0,tr:0,tf:0,h:0};
     Object.keys(day).forEach(function(k){
       var x=day[k];
       if(!isRec(x))return;
@@ -259,12 +264,12 @@ function renderDash(){
       ACTS.forEach(function(a){if(x[a.k]===true){c[a.k]++;counts[a.k]++;}});
     });
     var tr=document.createElement("tr");
-    [shortDate(d),c.r,c.tr,c.tf,c.r+c.tr+c.tf].forEach(function(v){
+    [shortDate(d),c.r,c.tr,c.tf,c.h,c.r+c.tr+c.tf+c.h].forEach(function(v){
       var td=document.createElement("td");td.textContent=v;tr.appendChild(td);
     });
     tbody.appendChild(tr);
   });
-  var total=counts.r+counts.tr+counts.tf;
+  var total=counts.r+counts.tr+counts.tf+counts.h;
   var n=Object.keys(people).length;
   var maxEach=n*dates.length;   // one completion per day per activity, per participant
   function pct(v){return maxEach?(100*v/maxEach).toFixed(1)+"%":"0%";}
@@ -272,6 +277,7 @@ function renderDash(){
   document.getElementById("cRec").textContent=counts.r;
   document.getElementById("cTrn").textContent=counts.tr;
   document.getElementById("cTaf").textContent=counts.tf;
+  document.getElementById("cHif").textContent=counts.h;
   document.getElementById("bars").innerHTML=ACTS.map(function(a){
     return '<div class="barrow"><b>'+a.short+'</b><div class="track"><div class="fill '+a.cls+'" style="width:'+(maxEach?counts[a.k]/maxEach*100:0)+'%"></div></div><span>'+pct(counts[a.k])+'</span></div>';
   }).join("");
@@ -285,7 +291,7 @@ function renderDash(){
 /* ---------- server sync (Firebase Realtime Database REST API) ---------- */
 function pushDay(d){
   var m=mine[d];
-  return fetch(DB+"/"+DB_PATH+"/"+d+"/"+uid+".json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({r:!!m.r,tr:!!m.tr,tf:!!m.tf,t:m.t})})
+  return fetch(DB+"/"+DB_PATH+"/"+d+"/"+uid+".json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({r:!!m.r,tr:!!m.tr,tf:!!m.tf,h:!!m.h,t:m.t})})
     .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);mine[d].s=true;saveMine();});
 }
 function pushPending(){
